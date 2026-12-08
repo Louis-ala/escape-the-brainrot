@@ -20,7 +20,8 @@ docker compose up --build
 |---|---|
 | Interface | http://localhost:5173 |
 | API + documentation interactive (Swagger) | http://localhost:8000/docs |
-| PostgreSQL | `localhost:5432` (escape / escape) |
+| PostgreSQL (client SQL : DBeaver, psql…, pas un navigateur) | `localhost:5432`, base `escape_game` (escape / escape) |
+| Adminer (consulter la base dans le navigateur) | http://localhost:8080 : système PostgreSQL, serveur `db`, utilisateur `escape`, mot de passe `escape`, base `escape_game` |
 
 Pour remplir l'application avec des données de démonstration (fictives) :
 
