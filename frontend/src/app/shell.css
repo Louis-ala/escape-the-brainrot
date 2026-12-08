@@ -1,0 +1,49 @@
+.shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 1.6rem;
+  padding: 1.1rem 1rem 1.4rem; border-right: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 120% 40% at 50% 0%, rgb(164 107 255 / 0.22), transparent 70%),
+    linear-gradient(180deg, #160d27, #0e0718);
+}
+.brand { display: block; padding: 0.2rem 0.3rem 0; }
+.brand img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 18px rgb(255 79 216 / 0.35)); transition: transform 0.4s var(--ease-out); }
+.brand:hover img { transform: rotate(-2deg) scale(1.03); }
+.sidebar nav { display: grid; gap: 0.3rem; }
+.nav-item {
+  display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.9rem; border-radius: 11px;
+  color: var(--text-dim); text-decoration: none; font-weight: 700; font-size: 1rem;
+  border: 1px solid transparent; transition: background 0.2s var(--ease-out), color 0.2s, border-color 0.2s;
+}
+.nav-item:hover { background: var(--surface-2); color: var(--text); }
+.nav-item.is-active { background: var(--violet-strong); border-color: var(--violet); color: #fff; box-shadow: var(--glow); }
+.sidebar-foot { margin-top: auto; font-family: var(--font-display); font-size: 1.15rem; color: var(--magenta); transform: rotate(-3deg); padding-left: 0.6rem; line-height: 1.1; }
+.sidebar-foot span { font-family: var(--font-body); font-size: 0.8rem; color: var(--text-faint); font-weight: 700; }
+
+.content { position: relative; padding: 1.6rem 1.8rem 3rem; min-width: 0; animation: page-in 0.45s var(--ease-out); }
+.shell::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 28% at 70% 0%, rgb(164 107 255 / 0.30), transparent 70%),
+    radial-gradient(ellipse 40% 22% at 15% 0%, rgb(255 79 216 / 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 26% at 50% 100%, rgb(139 71 255 / 0.26), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 100% 100%, rgb(255 79 216 / 0.12), transparent 70%),
+    #120a20;
+}
+@keyframes page-in { from { opacity: 0.6; transform: translateY(6px); } }
+
+.page-title { display: flex; align-items: center; gap: 0.7rem; }
+.page-title svg { flex: none; filter: drop-shadow(0 4px 12px rgb(255 201 77 / 0.55)); }
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.page-sub { margin-top: 0.3rem; font-size: 1.02rem; }
+.page-actions { display: flex; gap: 0.6rem; align-items: center; }
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+  .brand img { width: 150px; }
+  .sidebar nav { display: flex; flex-wrap: wrap; }
+  .sidebar-foot { display: none; }
+  .content { padding: 1.2rem 1rem 2rem; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

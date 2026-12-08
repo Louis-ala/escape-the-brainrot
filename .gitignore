@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+node_modules/
+dist/
+.claude/
+.impeccable/
+PRODUCT.md
+
+# Visuels de référence : ils contiennent des personnages protégés, ne pas les publier
+Escape_the_Brainrot__Neon_Dungeon_Challenge.png
+Neon_Brainrot_Escape_Dashboard.png

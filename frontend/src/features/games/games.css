@@ -1,0 +1,23 @@
+.games-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.25rem; align-items: start; }
+.games-side { display: grid; gap: 1.25rem; }
+.panel-head .select-inline { width: auto; min-height: 36px; }
+.leaderboard { list-style: none; margin: 0; padding: 0; display: grid; }
+.leaderboard li {
+  display: grid; grid-template-columns: 44px auto 1fr auto; align-items: center; gap: 0.85rem;
+  padding: 0.65rem 0.9rem; border-top: 1px solid var(--line); border-radius: 10px; transition: background 0.15s;
+}
+.leaderboard li:first-child { border-top: 0; }
+.leaderboard li:hover { background: rgb(164 107 255 / 0.07); }
+.leaderboard .rank { font-family: var(--font-display); font-size: 1.5rem; color: var(--text-faint); text-align: center; }
+.lb-main { display: grid; min-width: 0; }
+.lb-main .faint { font-size: 0.85rem; }
+.lb-score { font-family: var(--font-display); font-size: 1.6rem; color: var(--cream); }
+.leaderboard .podium-1 { border: 1px solid var(--gold); background: linear-gradient(90deg, rgb(255 201 77 / 0.14), var(--bg) 70%); box-shadow: 0 8px 24px -14px rgb(255 201 77 / 0.9); }
+.leaderboard .podium-1 .rank, .leaderboard .podium-1 .lb-score { color: var(--gold); }
+.leaderboard .podium-2 .rank { color: #d9d3ea; }
+.leaderboard .podium-3 .rank { color: #e0a073; }
+.escape-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; padding: 0.3rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.escape-toggle button { border: 0; background: transparent; min-height: 40px; border-radius: 9px; font-weight: 800; color: var(--text-dim); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.escape-toggle .is-on { background: var(--green-soft); color: var(--green); }
+.escape-toggle .is-off { background: var(--red-soft); color: var(--red); }
+@media (max-width: 1100px) { .games-layout { grid-template-columns: minmax(0, 1fr); } }

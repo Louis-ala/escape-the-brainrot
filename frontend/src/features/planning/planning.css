@@ -1,0 +1,64 @@
+.timeline { --room-col: 176px; position: relative; overflow-x: auto; }
+.tl-head, .tl-row { display: grid; grid-template-columns: var(--room-col) minmax(var(--lane-min, 520px), 1fr); }
+.tl-track { position: relative; }
+.tl-head .tl-track { height: 34px; }
+.tl-hour { position: absolute; top: 8px; transform: translateX(-50%); font-size: 0.8rem; font-weight: 700; color: var(--text-faint); }
+.tl-hour:first-child { transform: none; }
+.tl-hour.is-hidden { visibility: hidden; }
+.tl-body { position: relative; }
+.tl-row { min-height: 66px; border-top: 1px solid var(--line); }
+.tl-room { display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.75rem 0.5rem 0; }
+.tl-room .badge { margin-top: 2px; font-size: 0.72rem; padding: 0 0.5rem; }
+.tl-room > div { display: grid; justify-items: start; min-width: 0; }
+.tl-room .strong { line-height: 1.15; overflow-wrap: anywhere; }
+.tl-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(77 53 133 / 0.45); }
+.tl-slot {
+  container-type: inline-size;
+  position: absolute; top: 7px; bottom: 7px; min-width: 0; overflow: hidden;
+  display: grid; align-content: center; gap: 0; padding: 0 0.45rem; text-align: left;
+  border-radius: 8px; border: 1px solid; cursor: pointer; line-height: 1.2;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), filter 0.2s;
+}
+.tl-slot span { font-size: 0.72rem; font-weight: 700; opacity: 0.85; white-space: nowrap; }
+.tl-slot strong { font-size: 0.85rem; line-height: 1.1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.tl-slot small { font-size: 0.72rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 130px) { .tl-slot small { display: none; } }
+.tl-slot:hover { transform: translateY(-1px); filter: brightness(1.12); }
+.tl-slot.is-booked { background: linear-gradient(180deg, #5a2fb0, #4a2596); border-color: var(--violet); color: #f4ecff; box-shadow: 0 6px 18px -8px rgb(164 107 255 / 0.9); }
+.tl-slot.is-open { background: rgb(62 224 143 / 0.08); border-color: rgb(62 224 143 / 0.55); border-style: dashed; color: #b9f5d6; }
+.tl-slot.is-cancelled { background: rgb(255 92 122 / 0.07); border-color: rgb(255 92 122 / 0.35); color: #ff9fb1; text-decoration: line-through; }
+.tl-slot.is-live { background: linear-gradient(180deg, #8a5a12, #6e470c); border-color: var(--gold); color: #fff3d6; box-shadow: 0 6px 18px -8px rgb(255 201 77 / 0.9); }
+.tl-slot.is-selected { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Geste signature : la ligne « maintenant » qui traverse le donjon. */
+.tl-now { position: absolute; top: 0; bottom: 0; left: var(--room-col); right: 0; pointer-events: none; }
+.tl-now::before {
+  content: ""; position: absolute; top: -6px; bottom: 0; left: var(--x); width: 2px;
+  background: var(--magenta); box-shadow: 0 0 14px 2px rgb(255 79 216 / 0.65);
+  animation: now-pulse 2.6s var(--ease-out) infinite;
+}
+.tl-now-pill {
+  position: absolute; top: 2px; transform: translateX(-50%); z-index: 1;
+  background: var(--magenta); color: #2a0622; font-weight: 800; font-size: 0.78rem;
+  padding: 0.1rem 0.5rem; border-radius: 999px; box-shadow: 0 4px 14px -4px rgb(255 79 216 / 0.9);
+}
+@keyframes now-pulse { 50% { box-shadow: 0 0 22px 4px rgb(255 79 216 / 0.85); } }
+
+.planning-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; }
+.planning-side { display: grid; gap: 1.25rem; }
+.day-nav { display: flex; align-items: center; gap: 0.5rem; }
+.day-nav .day-label { display: inline-block; min-width: 210px; text-align: center; font-weight: 800; }
+.day-nav .day-label::first-letter { text-transform: uppercase; }
+.slot-facts { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
+.slot-facts div { display: flex; justify-content: space-between; gap: 1rem; }
+.slot-facts dt { color: var(--text-dim); }
+.slot-facts dd { margin: 0; font-weight: 800; text-align: right; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.9rem; font-size: 0.82rem; color: var(--text-dim); }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend i { width: 14px; height: 10px; border-radius: 3px; border: 1px solid; }
+@media (max-width: 1100px) { .planning-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1500px) { .timeline { --room-col: 150px; } .tl-room .strong { font-size: 0.92rem; } }
+/* Page Planning : rangées plus hautes, la ligne joueurs · MJ passe à la ligne au lieu de disparaître. */
+.planning-layout .tl-row { min-height: 86px; }
+.planning-layout .tl-slot small { display: block; white-space: normal; line-height: 1.15; }
+@container (max-width: 70px) { .planning-layout .tl-slot small { display: none; } }

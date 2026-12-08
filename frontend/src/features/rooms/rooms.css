@@ -1,0 +1,11 @@
+.room-tile {
+  display: inline-grid; place-items: center; flex: none; border-radius: 11px;
+  color: hsl(var(--hue) 100% 88%);
+  background: radial-gradient(circle at 30% 25%, hsl(var(--hue) 85% 58%), hsl(var(--hue) 70% 26%) 75%);
+  border: 1px solid hsl(var(--hue) 80% 65% / 0.55);
+  box-shadow: 0 6px 16px -8px hsl(var(--hue) 90% 50% / 0.8);
+}
+.room-cell { display: flex; align-items: center; gap: 0.75rem; }
+.room-cell small { display: block; color: var(--text-faint); font-size: 0.82rem; }
+.rooms-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1.25rem; align-items: start; }
+@media (max-width: 1100px) { .rooms-layout { grid-template-columns: minmax(0, 1fr); } }
